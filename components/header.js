@@ -5,218 +5,135 @@ class HeaderComponent {
     }
 
     render() {
-        const { personalInfo, socialLinks } = this.config;
+        const { personalInfo, socialLinks, about } = this.config;
 
         const avatarPath = personalInfo.avatar || '';
         const hasAvatar = avatarPath.trim() !== '';
         
         return `
-            <header class="section text-center">
-                <div class="flex-column flex-center">
-                    <!-- Avatar and Basic Info -->
-                    <div class="avatar-section" style="
-                        display: flex;
-                        flex-direction: column;
-                        align-items: center;
-                        margin-bottom: 2.5rem;
-                    ">
-                        <!-- Avatar Container -->
-                        <div class="avatar-wrapper" style="
-                            position: relative;
-                            margin-bottom: 1.8rem;
-                        ">
-                            <div class="avatar" style="
-                                width: 140px;
-                                height: 140px;
-                                border-radius: 50%;
-                                display: flex;
-                                align-items: center;
-                                justify-content: center;
-                                position: relative;
-                                overflow: hidden;
-                                border: 2px solid rgba(255, 255, 255, 0.1);
-                            ">
-                                ${hasAvatar ? `
-                                    <!-- Self defined avatar -->
-                                    <img src="${avatarPath}" 
-                                         alt="${personalInfo.name}"
-                                         style="
-                                            width: 100%;
-                                            height: 100%;
-                                            object-fit: cover;
-                                         "
-                                         onerror="this.style.display='none';"
-                                         onload="
-                                            this.style.boxShadow='0 0 20px rgba(0, 217, 255, 0.3)';
-                                         ">
-                                ` : `
-                                    <!-- Default avatar -->
-                                    <div style="
-                                        width: 100%;
-                                        height: 100%;
-                                        display: flex;
-                                        align-items: center;
-                                        justify-content: center;
-                                        background: linear-gradient(135deg, 
-                                            rgba(0, 217, 255, 0.9), 
-                                            rgba(157, 78, 221, 0.9)
-                                        );
-                                    ">
-                                        <i class="fas fa-user" style="
-                                            font-size: 3rem; 
-                                            color: white;
-                                        "></i>
-                                    </div>
-                                `}
-                            </div>
-                        </div>
-                        
-                        <!-- Name and Title -->
-                        <div class="name-title" style="margin-bottom: 1.2rem;">
-                            <h1 style="
-                                font-size: 2.5rem;
-                                background: linear-gradient(90deg, 
-                                    var(--accent-blue), 
-                                    var(--accent-purple)
-                                );
-                                -webkit-background-clip: text;
-                                background-clip: text;
-                                color: transparent;
-                                margin: 0 0 0.4rem 0;
-                                font-weight: 700;
-                                line-height: 1.1;
-                            ">
-                                ${personalInfo.name}
-                            </h1>
-                            <p style="
-                                font-size: 1.1rem; 
-                                color: #94a3b8; 
-                                margin: 0;
-                                font-weight: 300;
-                            ">
-                                ${personalInfo.title}
-                            </p>
-                        </div>
-
-                        <!-- Contact Details + Social Links-->
-                        <div class="contact-details" style="
+            <header class="section">
+                <div class="hero">
+                    <!-- Identity -->
+                    <div class="hero-identity panel">
+                        <div class="avatar" style="
+                            width: 160px;
+                            height: 160px;
+                            border-radius: 50%;
                             display: flex;
                             align-items: center;
                             justify-content: center;
-                            gap: 1.2rem;
-                            margin-top: 1.2rem;
-                            flex-wrap: wrap;
+                            position: relative;
+                            overflow: hidden;
+                            border: 2px solid rgba(255, 255, 255, 0.1);
                         ">
-                            <!-- Location -->
-                            <div style="
-                                display: flex;
-                                align-items: center;
-                                gap: 0.5rem;
-                                padding: 0.3rem 0.6rem;
-                                border-radius: 4px;
-                                transition: all 0.2s ease;
-                            "
-                            onmouseover="
-                                this.style.background='rgba(157, 78, 221, 0.05)';
-                                this.style.color='#e2e8f0';
-                            "
-                            onmouseout="
-                                this.style.background='transparent';
-                                this.style.color='#94a3b8';
-                            ">
-                                <i class="fas fa-map-marker-alt" style="
-                                    font-size: 1rem;
-                                    color: #94a3b8;
-                                "></i>
-                                <span style="
-                                    font-size: 0.95rem;
-                                    color: #94a3b8;
-                                    font-weight: 400;
-                                ">
-                                    ${personalInfo.location}
-                                </span>
-                            </div>
-                            
-                            <!-- Separator -->
-                            <div style="
-                                width: 3px;
-                                height: 3px;
-                                border-radius: 50%;
-                                background: rgba(148, 163, 184, 0.15);
-                            "></div>
-                            
-                            <!-- Email -->
-                            <a href="mailto:${personalInfo.email}" 
-                               style="
+                            ${hasAvatar ? `
+                                <!-- Self defined avatar -->
+                                <img src="${avatarPath}" 
+                                     alt="${personalInfo.name}"
+                                     style="
+                                        width: 100%;
+                                        height: 100%;
+                                        object-fit: cover;
+                                     "
+                                     onerror="this.style.display='none';"
+                                     onload="
+                                        this.style.boxShadow='0 0 20px rgba(0, 217, 255, 0.3)';
+                                     ">
+                            ` : `
+                                <!-- Default avatar -->
+                                <div style="
+                                    width: 100%;
+                                    height: 100%;
                                     display: flex;
                                     align-items: center;
-                                    gap: 0.5rem;
-                                    text-decoration: none;
-                                    color: #94a3b8;
-                                    transition: all 0.2s ease;
-                                    padding: 0.3rem 0.6rem;
-                                    border-radius: 4px;
-                               "
-                               onmouseover="
-                                    this.style.color='#e2e8f0';
-                                    this.style.background='rgba(0, 217, 255, 0.05)';
-                               "
-                               onmouseout="
-                                    this.style.color='#94a3b8';
-                                    this.style.background='transparent';
-                               ">
-                                <i class="fas fa-envelope" style="
-                                    font-size: 1rem;
-                                    color: #94a3b8;
-                                "></i>
-                                <span style="
-                                    font-size: 0.95rem;
-                                    font-weight: 400;
+                                    justify-content: center;
+                                    background: linear-gradient(135deg, 
+                                        rgba(0, 217, 255, 0.9), 
+                                        rgba(157, 78, 221, 0.9)
+                                    );
                                 ">
-                                    ${personalInfo.email}
-                                </span>
-                            </a>
-                            
-                            <!-- Social links -->
-                            ${socialLinks.map(link => `
-                            <div style="
-                                width: 3px;
-                                height: 3px;
-                                border-radius: 50%;
-                                background: rgba(148, 163, 184, 0.15);
-                            "></div>
+                                    <i class="fas fa-user" style="
+                                        font-size: 3rem; 
+                                        color: white;
+                                    "></i>
+                                </div>
+                            `}
+                        </div>
 
-                            <a href="${link.url}"
-                               target="_blank"
-                               rel="noopener"
-                               style="
-                                    display: flex;
-                                    align-items: center;
-                                    gap: 0.5rem;
-                                    text-decoration: none;
-                                    color: #94a3b8;
-                                    transition: all 0.2s ease;
-                                    padding: 0.3rem 0.6rem;
-                                    border-radius: 4px;
-                               "
-                               onmouseover="
-                                    this.style.color='#e2e8f0';
-                                    this.style.background='rgba(111, 84, 148, 0.05)';
-                               "
-                               onmouseout="
-                                    this.style.color='#94a3b8';
-                                    this.style.background='transparent';
-                               ">
-                                <i class="${link.icon}" style="
-                                    font-size: 1rem;
-                                    color: #94a3b8;
-                                "></i>
-                                <span style="
-                                    font-size: 0.95rem;
-                                    font-weight: 400;
+                        <h1 style="
+                            font-size: 2.2rem;
+                            background: linear-gradient(90deg, 
+                                var(--accent-blue), 
+                                var(--accent-purple)
+                            );
+                            -webkit-background-clip: text;
+                            background-clip: text;
+                            color: transparent;
+                            margin: 1.4rem 0 0.3rem 0;
+                            font-weight: 700;
+                            line-height: 1.1;
+                        ">
+                            ${personalInfo.name}
+                        </h1>
+                        <p style="
+                            font-size: 1rem; 
+                            color: #94a3b8; 
+                            margin: 0;
+                            font-weight: 300;
+                        ">
+                            ${personalInfo.title}
+                        </p>
+
+                        <!-- Location and Email -->
+                        <div class="profile-meta">
+                            <div>
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>${personalInfo.location}</span>
+                            </div>
+
+                            <div class="dot"></div>
+
+                            <a href="mailto:${personalInfo.email}">
+                                <i class="fas fa-envelope"></i>
+                                <span>${personalInfo.email}</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- About and Links -->
+                    <div class="hero-bio panel">
+                        <h2 class="hero-subtitle">About Me</h2>
+                        <div class="hero-about">
+                            ${about.paragraphs.map(paragraph => `
+                            <p>${paragraph}</p>
+                            `).join('')}
+                        </div>
+
+                        <h3 class="hero-subtitle">Expertise</h3>
+                        <div class="expertise-list">
+                            ${about.expertise.map(item => `
+                            <div class="expertise-item">
+                                <div class="expertise-icon" style="
+                                    color: ${item.color};
+                                    background: rgba(148, 163, 184, 0.08);
                                 ">
-                                    ${link.name}
-                                </span>
+                                    <i class="${item.icon}"></i>
+                                </div>
+                                <div>
+                                    <h4>${item.title}</h4>
+                                    <p>${item.description}</p>
+                                </div>
+                            </div>
+                            `).join('')}
+                        </div>
+
+                        <!-- Social links -->
+                        <h3 class="hero-subtitle">Links</h3>
+                        <div class="profile-links">
+                            ${socialLinks.map(link => `
+                            <a class="profile-link" href="${link.url}" target="_blank" rel="noopener">
+                                <i class="${link.icon}"></i>
+                                <span>${link.name}</span>
                             </a>
                             `).join('')}
                         </div>

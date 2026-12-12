@@ -19,7 +19,21 @@ window.siteConfig = {
     /* About */
     about: {
         paragraphs: [
-            "Automotive software engineer by day, building edge AI gadgets and reading AI papers by night. Ravenclaw with a 🐈."
+            "Automotive software engineer by day, diving into AI theory by night. Ravenclaw with a 🐈."
+        ],
+        expertise: [
+            {
+                icon: "fas fa-microchip",
+                color: "var(--accent-blue)",
+                title: "Embedded Systems",
+                description: "Embedded software development in automotive industry"
+            },
+            {
+                icon: "fas fa-brain",
+                color: "var(--accent-purple)",
+                title: "Edge AI",
+                description: "Running inference on microcontrollers"
+            }
         ]
     },
 

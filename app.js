@@ -13,7 +13,6 @@ class PortfolioApp {
     initializeComponents() {
         this.components = {
             header: window.HeaderComponent ? new window.HeaderComponent(this.config) : null,
-            about: window.AboutComponent ? new window.AboutComponent(this.config) : null,
             projects: window.ProjectsComponent ? new window.ProjectsComponent(this.config) : null,
             footer: window.FooterComponent ? new window.FooterComponent(this.config) : null
         };
@@ -30,7 +29,7 @@ class PortfolioApp {
         this.appContainer.innerHTML = '';
         
         /* Render components */
-        const componentOrder = ['header', 'about', 'projects', 'footer'];
+        const componentOrder = ['header', 'projects', 'footer'];
         
         componentOrder.forEach(componentName => {
             const component = this.components[componentName];
@@ -49,10 +48,6 @@ class PortfolioApp {
     }
 
     setupComponentFeatures() {
-        if (this.components.projects && typeof this.components.projects.setupFiltering === 'function') {
-            setTimeout(() => this.components.projects.setupFiltering(), 100);
-        }
-
         if (this.components.footer && typeof this.components.footer.setupBackToTop === 'function') {
             setTimeout(() => this.components.footer.setupBackToTop(), 100);
         }

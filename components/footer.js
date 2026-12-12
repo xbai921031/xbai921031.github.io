@@ -6,6 +6,7 @@ class FooterComponent {
 
     render() {
         const { footer } = this.config;
+        const hasColumns = footer.left || footer.center || footer.right;
         
         return `
             <footer id="footer" class="section">
@@ -14,6 +15,7 @@ class FooterComponent {
                     margin: 0 auto;
                     padding: 0 20px;
                 ">
+                ${hasColumns ? `
                 <div class="grid-3">
                     <!-- Left -->
                     <div>
@@ -28,13 +30,9 @@ class FooterComponent {
                         ${footer.right || ''}
                     </div>
                 </div>
+                ` : ''}
                 <!-- Bottom -->
-                <div style="
-                    margin-top: 2rem;
-                    padding-top: 1.5rem;
-                    border-top: 1px solid rgba(255, 255, 255, 0.1);
-                    text-align: center;
-                ">
+                <div class="footer-bottom ${hasColumns ? 'bordered' : ''}">
                     <!-- Copyright information -->
                     <div style="margin-bottom: 1rem;">
                         <p style="color: #a0aec0; margin-bottom: 0.5rem;">${footer.copyright}</p>
