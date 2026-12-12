@@ -30,7 +30,7 @@ window.siteConfig = {
             title: "wizarding-desk",
             category: "embedded",
             description: "A Harry Potter-style desk assistant on ESP32-S3: an AI agent you can chat with over IM, coming alive on a small LCD.",
-            technologies: ["C", "FreeRTOS", "ESP32-S3", "LVGL"],
+            technologies: ["C", "FreeRTOS", "ESP32-S3", "u8g2"],
             link: "https://github.com/xbai921031/wizarding-desk",
             featured: true
         }
