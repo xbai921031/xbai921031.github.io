@@ -45,16 +45,6 @@ class ProjectsComponent {
                         cursor: pointer;
                         transition: all 0.3s;
                     ">AI & ML</button>
-                    
-                    <button class="category-filter" data-category="game" style="
-                        padding: 0.5rem 1.5rem;
-                        background: rgba(74, 222, 128, 0.2);
-                        border: 1px solid var(--accent-green);
-                        border-radius: 20px;
-                        color: var(--text-color);
-                        cursor: pointer;
-                        transition: all 0.3s;
-                    ">Games</button>
                 </div>
                 
                 <!-- Project display -->
@@ -68,16 +58,14 @@ class ProjectsComponent {
     renderProjectCard(project) {
         const categoryColors = {
             embedded: 'var(--accent-blue)',
-            ai: 'var(--accent-purple)',
-            game: 'var(--accent-green)'
+            ai: 'var(--accent-purple)'
             //iot: 'var(--accent-blue)',
             //web: 'var(--accent-purple)'
         };
 
         const categoryIcons = {
             embedded: 'fas fa-microchip',
-            ai: 'fas fa-brain',
-            game: 'fas fa-gamepad'
+            ai: 'fas fa-brain'
             //iot: 'fas fa-wifi',
             //web: 'fas fa-globe'
         };
@@ -163,8 +151,7 @@ class ProjectsComponent {
         return {
             all: projects,
             embedded: projects.filter(p => p.category === 'embedded'),
-            ai: projects.filter(p => p.category === 'ai'),
-            game: projects.filter(p => p.category === 'game')
+            ai: projects.filter(p => p.category === 'ai')
             //iot: projects.filter(p => p.category === 'iot'),
             //web: projects.filter(p => p.category === 'web')
         };
@@ -193,10 +180,6 @@ class ProjectsComponent {
                 // if(button.dataset.category === ai)
                 // {
                 //     button.style.background = 'var(--accent-purple)';
-                // }
-                // if(button.dataset.category === game)
-                // {
-                //     button.style.background = 'var(--accent-green)';
                 // }
                 button.style.background = button.dataset.category === 'all' 
                     ? 'var(--accent-blue)' 

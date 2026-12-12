@@ -6,10 +6,6 @@ class HeaderComponent {
 
     render() {
         const { personalInfo, socialLinks } = this.config;
-        
-        /* Get github link */
-        const githubLink = socialLinks.find(link => link.icon.includes('github'));
-        const youtubeLink = socialLinks.find(link => link.icon.includes('youtube'));
 
         const avatarPath = personalInfo.avatar || '';
         const hasAvatar = avatarPath.trim() !== '';
@@ -102,7 +98,7 @@ class HeaderComponent {
                             </p>
                         </div>
 
-                        <!-- Contact Details + GitHub + YouTube-->
+                        <!-- Contact Details + Social Links-->
                         <div class="contact-details" style="
                             display: flex;
                             align-items: center;
@@ -181,7 +177,8 @@ class HeaderComponent {
                                 </span>
                             </a>
                             
-                            <!-- Separator -->
+                            <!-- Social links -->
+                            ${socialLinks.map(link => `
                             <div style="
                                 width: 3px;
                                 height: 3px;
@@ -189,10 +186,9 @@ class HeaderComponent {
                                 background: rgba(148, 163, 184, 0.15);
                             "></div>
 
-                            <!-- GitHub -->
-                            ${githubLink ? `
-                            <a href="${githubLink.url}" 
+                            <a href="${link.url}"
                                target="_blank"
+                               rel="noopener"
                                style="
                                     display: flex;
                                     align-items: center;
@@ -211,7 +207,7 @@ class HeaderComponent {
                                     this.style.color='#94a3b8';
                                     this.style.background='transparent';
                                ">
-                                <i class="fab fa-github" style="
+                                <i class="${link.icon}" style="
                                     font-size: 1rem;
                                     color: #94a3b8;
                                 "></i>
@@ -219,53 +215,10 @@ class HeaderComponent {
                                     font-size: 0.95rem;
                                     font-weight: 400;
                                 ">
-                                    GitHub
+                                    ${link.name}
                                 </span>
                             </a>
-                            ` : ''}
-
-                            <!-- Separator -->
-                            <div style="
-                                width: 3px;
-                                height: 3px;
-                                border-radius: 50%;
-                                background: rgba(148, 163, 184, 0.15);
-                            "></div>
-
-                            <!-- YouTube -->
-                            ${youtubeLink ? `
-                            <a href="${youtubeLink.url}" 
-                               target="_blank"
-                               style="
-                                    display: flex;
-                                    align-items: center;
-                                    gap: 0.5rem;
-                                    text-decoration: none;
-                                    color: #94a3b8;
-                                    transition: all 0.2s ease;
-                                    padding: 0.3rem 0.6rem;
-                                    border-radius: 4px;
-                               "
-                               onmouseover="
-                                    this.style.color='#e2e8f0';
-                                    this.style.background='rgba(111, 84, 148, 0.05)';
-                               "
-                               onmouseout="
-                                    this.style.color='#94a3b8';
-                                    this.style.background='transparent';
-                               ">
-                                <i class="fab fa-youtube" style="
-                                    font-size: 1rem;
-                                    color: #94a3b8;
-                                "></i>
-                                <span style="
-                                    font-size: 0.95rem;
-                                    font-weight: 400;
-                                ">
-                                    YouTube
-                                </span>
-                            </a>
-                            ` : ''}
+                            `).join('')}
                         </div>
                     </div>
                 </div>

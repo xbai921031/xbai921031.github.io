@@ -2,7 +2,7 @@
 window.siteConfig = {
     /* Personal info */
     personalInfo: {
-        name: "xbai",
+        name: "Baymin丶",
         title: "Embedded Software Engineer",
         email: "573793689@qq.com",
         location: "Shenzhen, China",
@@ -12,13 +12,14 @@ window.siteConfig = {
     /* Social media links */
     socialLinks: [
         { name: "GitHub", icon: "fab fa-github", url: "https://github.com/xbai921031" },
-        { name: "YouTube ", icon: "fab fa-youtube", url: "https://www.youtube.com/@xbai1031" }
+        { name: "YouTube", icon: "fab fa-youtube", url: "https://www.youtube.com/@xbai1031" },
+        { name: "Bilibili", icon: "fab fa-bilibili", url: "https://space.bilibili.com/335383519" }
     ],
 
     /* About */
     about: {
         paragraphs: [
-            "Automotive software engineer by day, diving into game dev and AI theory by night. Ravenclaw with a 🐈."
+            "Automotive software engineer by day, building edge AI gadgets and reading AI papers by night. Ravenclaw with a 🐈."
         ]
     },
 
@@ -26,26 +27,17 @@ window.siteConfig = {
     projects: [
         {
             id: 1,
-            title: "esp32-ClawBot",
+            title: "wizarding-desk",
             category: "embedded",
-            description: "AI Agent on ESP32.",
-            technologies: ["C", "FreeRTOS", "ESP32-S3", "mimiclaw"],
-            link: "https://github.com/xbai921031/esp32-ClawBot",
-            featured: true
-        },
-        {
-            id: 2,
-            title: "godot_game",
-            category: "game",
-            description: "2D game.",
-            technologies: ["Godot", "GDScript"],
-            link: "https://github.com/xbai921031/godot_game",
+            description: "A Harry Potter-style desk assistant on ESP32-S3: an AI agent you can chat with over IM, coming alive on a small LCD.",
+            technologies: ["C", "FreeRTOS", "ESP32-S3", "LVGL"],
+            link: "https://github.com/xbai921031/wizarding-desk",
             featured: true
         }
     ],
 
     /* Footer */
     footer: {
-        copyright: "© 2026 xbai. All rights reserved."
+        copyright: "© 2026 Baymin丶. All rights reserved."
     }
 };
